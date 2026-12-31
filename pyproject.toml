@@ -1,0 +1,156 @@
+[project]
+name = "pybox2d"
+version = "v2026a0"
+description = "Python bindings (CPython C-API) for Box2D, a 2D physics engine"
+readme = "README.md"
+authors = [{ name = "Algaves" }]
+requires-python = ">=3.8"
+dependencies = []
+license = "Zlib"
+license-files = ["LICENSE.md", "NOTICE.md"]
+keywords = [
+    "physics",
+    "physics-engine",
+    "2d",
+    "rigid-body",
+    "collision-detection",
+    "simulation",
+    "joints",
+    "box2d",
+    "c17",
+    "cpython-c-api",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Free Threading :: 3 - Stable",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Games/Entertainment :: Simulation",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/algaves/pybox2d"
+Repository = "https://github.com/algaves/pybox2d"
+Issues = "https://github.com/algaves/pybox2d/issues"
+
+[build-system]
+requires = ["scikit-build-core>=0.10"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+minimum-version = "0.10"
+build-dir = "build/{wheel_tag}"
+wheel.packages = ["src/pybox2d"]
+wheel.exclude = ["pybox2d/_ext/*.c", "pybox2d/_ext/*.h", "include/**", "lib/**", "lib64/**", "share/**", "bin/**"]
+cmake.source-dir = "."
+cmake.build-type = "Release"
+sdist.exclude = ["docs/_build", "tests", "examples", ".github", "uv.lock"]
+
+[tool.cibuildwheel]
+# Python 3.8 is built by the older cibuildwheel 3.x workflow step.
+build = "cp39-* cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
+skip = "*-win_arm64"
+enable = ["cpython-freethreading"]
+test-requires = ["pytest>=8"]
+test-command = "pytest {project}/tests"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+docs = [
+    "myst-parser>=3.0",
+    "sphinx>=7.4",
+    "sphinx-rtd-theme>=3.0",
+    "sphinx-autobuild>=2024.10",
+]
+
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.10" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    # Conflicts with the Ruff formatter or intractable for Python 3.8 support.
+    "COM812",
+    "ISC001",
+    "CPY001",
+    "UP006",
+    "UP007",
+    "UP045",
+    # Noisy documentation/style rules superseded by project conventions.
+    "D203",
+    "D213",
+]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src/pybox2d", "tests", "examples"]
+warn_unreachable = true
+disallow_any_explicit = true
+strict_equality_for_none = true
+enable_error_code = [
+    "ignore-without-code",
+    "possibly-undefined",
+    "redundant-expr",
+    "truthy-bool",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "ANN401",
+    "BLE001",
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "FBT003",
+    "INP001",
+    "PLC0415",
+    "PLR0915",
+    "PLR2004",
+    "PT011",
+    "RUF059",
+    "S101",
+    "SLF001",
+]
+"examples/**" = ["INP001", "T201"]
+"src/pybox2d/_pybox2d.pyi" = [
+    "A002",
+    "A003",
+    "ANN401",
+    "PYI020",
+    "PYI021",
+    "PYI026",
+    "PYI034",
+    "PYI036",
+    "PYI044",
+]
