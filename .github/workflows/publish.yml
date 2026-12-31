@@ -28,16 +28,29 @@ jobs:
           if-no-files-found: error
 
   build-wheels:
-    name: Build wheels on ${{ matrix.os }}
+    name: Build wheels on ${{ matrix.os }} (${{ matrix.archs }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
+          # Linux x86_64
           - os: ubuntu-latest
+            archs: x86_64
+          # Linux aarch64 on native ARM runners
+          - os: ubuntu-24.04-arm
+            archs: aarch64
+          # Windows x86_64
           - os: windows-latest
+            archs: AMD64
+          # macOS Apple Silicon
           - os: macos-15
+            archs: arm64
+          # macOS Intel
           - os: macos-15-intel
+            archs: x86_64
+    env:
+      CIBW_ARCHS: ${{ matrix.archs }}
     steps:
       - uses: actions/checkout@v4
 
@@ -56,7 +69,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: wheels-${{ matrix.os }}
+          name: wheels-${{ matrix.os }}-${{ matrix.archs }}
           path: wheelhouse/*.whl
           if-no-files-found: error
 
