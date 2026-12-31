@@ -61,11 +61,9 @@ jobs:
           CIBW_BUILD: "cp38-*"
           CIBW_SKIP: "*-win_arm64"
 
-      # Python 3.9+ and free-threaded 3.13t/3.14t/3.15t.
+      # Python 3.9+ and free-threaded 3.13t/3.14t/3.15t (enabled by default in v4).
       - name: Build wheels (Python 3.9+)
         uses: pypa/cibuildwheel@v4.4.0
-        env:
-          CIBW_ENABLE: "cpython-freethreading"
 
       - uses: actions/upload-artifact@v4
         with:

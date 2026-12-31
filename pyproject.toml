@@ -67,7 +67,6 @@ sdist.exclude = ["docs/_build", "tests", "examples", ".github", "uv.lock"]
 # Python 3.8 is built by the older cibuildwheel 3.x workflow step.
 build = "cp39-* cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
 skip = "*-win_arm64"
-enable = ["cpython-freethreading"]
 test-requires = ["pytest>=8"]
 test-command = "pytest {project}/tests"
 
