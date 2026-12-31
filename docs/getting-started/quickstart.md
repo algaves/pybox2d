@@ -7,9 +7,7 @@ world = World(gravity=(0.0, -9.81))
 ground = world.create_body(BodyDef())
 ground.create_box(10.0, 0.5)
 
-ball: RigidBody = world.create_body(
-    BodyDef(type=BodyType.DYNAMIC, position=(0.0, 5.0))
-)
+ball: RigidBody = world.create_body(BodyDef(type=BodyType.DYNAMIC, position=(0.0, 5.0)))
 ball.create_circle(Circle(radius=0.5), ShapeDef())
 
 for _ in range(120):

@@ -10,9 +10,7 @@ if hit is not None:
     shape, point, normal, fraction = hit
 
 shapes = world.overlap_aabb((-2.0, -2.0), (2.0, 2.0))
-filtered = world.overlap_aabb(
-    (-2.0, -2.0), (2.0, 2.0), QueryFilter(category_bits=1, mask_bits=1)
-)
+filtered = world.overlap_aabb((-2.0, -2.0), (2.0, 2.0), QueryFilter(category_bits=1, mask_bits=1))
 ```
 
 Both queries accept an optional `QueryFilter`.

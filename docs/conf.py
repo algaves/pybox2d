@@ -4,7 +4,9 @@ import re
 from pathlib import Path
 
 _pyproject = Path(__file__).resolve().parent.parent / "pyproject.toml"
-_match = re.search(r'^version\s*=\s*"([^"]+)"', _pyproject.read_text(encoding="utf-8"), re.M)
+_match = re.search(
+    r'^version\s*=\s*"([^"]+)"', _pyproject.read_text(encoding="utf-8"), re.MULTILINE
+)
 
 project = "pybox2d"
 author = "Algaves"
@@ -24,4 +26,3 @@ html_theme_options = {
     "collapse_navigation": False,
     "titles_only": False,
 }
-

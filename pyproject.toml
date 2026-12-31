@@ -141,7 +141,9 @@ enable_error_code = [
     "S101",
     "SLF001",
 ]
+"docs/conf.py" = ["A001", "INP001"]
 "examples/**" = ["INP001", "T201"]
+"tools/**" = ["INP001"]
 "src/pybox2d/_pybox2d.pyi" = [
     "A002",
     "A003",

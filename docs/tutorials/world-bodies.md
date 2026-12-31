@@ -8,9 +8,7 @@ using a stale handle raises `InvalidHandleError` or `WorldClosedError`.
 from pybox2d import BodyDef, BodyType, RigidBody, World, WorldDef
 
 world = World(WorldDef(gravity=(0.0, -10.0)))
-body: RigidBody = world.create_body(
-    BodyDef(type=BodyType.DYNAMIC, position=(0.0, 4.0))
-)
+body: RigidBody = world.create_body(BodyDef(type=BodyType.DYNAMIC, position=(0.0, 4.0)))
 ```
 
 `RigidBody` is an alias for `Body`; both names refer to the same handle type.

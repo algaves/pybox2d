@@ -16,9 +16,7 @@ Chains are created at the world level:
 ```python
 from pybox2d import ChainDef
 
-chain = world.create_chain(
-    body, ChainDef(points=[(-5.0, 0.0), (0.0, -1.0), (5.0, 0.0)])
-)
+chain = world.create_chain(body, ChainDef(points=[(-5.0, 0.0), (0.0, -1.0), (5.0, 0.0)]))
 ```
 
 Joints connect two bodies. Local frames are `(x, y, angle_radians)` tuples
