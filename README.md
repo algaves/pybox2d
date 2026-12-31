@@ -1,5 +1,12 @@
 # pybox2d
 
+![PyPI - Version](https://img.shields.io/pypi/v/pybox2d?style=flat-square)
+![Python - Version](https://img.shields.io/badge/python-%3E%3D3.8-brightgreen?style=flat-square)
+![PyPI - Wheel](https://img.shields.io/pypi/wheel/pybox2d?style=flat-square)
+![PyPI - Downloads](https://img.shields.io/pepy/dt/pybox2d?style=flat-square)
+![Docs](https://img.shields.io/badge/docs-sphinx-blue?style=flat-square)
+![License](https://img.shields.io/badge/license-Zlib-green?style=flat-square)
+
 Python bindings for [Box2D](https://box2d.org) v3.2, written directly against
 the CPython C API.
 
